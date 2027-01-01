@@ -1,130 +1,65 @@
 <!DOCTYPE html>
-<html lang="pt-PT" data-theme="light">
+<html lang="pt-PT" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>8+8+8 — Equilíbrio Diário</title>
-
-  <!-- Meta tags PWA / Mobile-first -->
-  <meta name="description" content="Aplicativo 8+8+8: gira 8h de Trabalho, 8h de Sono e 8h de Vida Pessoal com gamificação, cronómetro e evolução diária.">
-  <meta name="theme-color" content="#4f46e5" id="metaThemeColor">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="8+8+8">
-
-  <!-- Ícone embutido para o separador / ecrã inicial (SVG) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%230f172a'/%3E%3Ccircle cx='60' cy='60' r='38' fill='none' stroke='%234f46e5' stroke-width='14' stroke-dasharray='76 163' stroke-dashoffset='0'/%3E%3Ccircle cx='60' cy='60' r='38' fill='none' stroke='%238b5cf6' stroke-width='14' stroke-dasharray='76 163' stroke-dashoffset='-80'/%3E%3Ccircle cx='60' cy='60' r='38' fill='none' stroke='%2310b981' stroke-width='14' stroke-dasharray='76 163' stroke-dashoffset='-160'/%3E%3Ctext x='60' y='66' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='20' fill='%23ffffff'%3E8+8+8%3C/text%3E%3C/svg%3E">
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>8+8+8 — Gestão do Tempo</title>
+  <link rel="manifest" href="manifest.json" />
   <style>
-    /* =========================================================
-       SISTEMA DE CORES & DESIGN TOKENS (Modo Claro / Escuro)
-       ========================================================= */
     :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1b2742;
+      --border: #263554;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --work: #3b82f6;
+      --sleep: #8b5cf6;
+      --tasks: #f59e0b;
+      --free: #10b981;
+      --danger: #ef4444;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="light"] {
       --bg: #f1f5f9;
       --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --border: #e2e8f0;
+      --surface-2: #e2e8f0;
+      --border: #cbd5e1;
       --text: #0f172a;
-      --text-muted: #64748b;
-      --shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.08);
-      --shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.06);
-
-      /* Paleta dos 4 pilares */
-      --work: #4f46e5;
-      --work-soft: rgba(79, 70, 229, 0.12);
-      --sleep: #7c3aed;
-      --sleep-soft: rgba(124, 58, 237, 0.12);
-      --free: #10b981;
-      --free-soft: rgba(16, 185, 129, 0.12);
-      --inv: #f59e0b;
-      --inv-soft: rgba(245, 158, 11, 0.14);
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.12);
-
-      --radius: 20px;
-      --radius-sm: 14px;
-      --nav-h: 72px;
-      --header-h: 64px;
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", Helvetica, Arial, sans-serif;
+      --muted: #475569;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
     }
 
-    [data-theme="dark"] {
-      --bg: #020617;
-      --surface: #0f172a;
-      --surface-2: #1e293b;
-      --border: #1e293b;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --shadow: 0 8px 28px -6px rgba(0, 0, 0, 0.5);
-      --shadow-sm: 0 2px 10px -2px rgba(0, 0, 0, 0.35);
-
-      --work: #6366f1;
-      --work-soft: rgba(99, 102, 241, 0.2);
-      --sleep: #a78bfa;
-      --sleep-soft: rgba(167, 139, 250, 0.18);
-      --free: #34d399;
-      --free-soft: rgba(52, 211, 153, 0.16);
-      --inv: #fbbf24;
-      --inv-soft: rgba(251, 191, 36, 0.16);
-      --danger: #f87171;
-      --danger-soft: rgba(248, 113, 113, 0.16);
-    }
-
-    /* Reset & Base Mobile-First */
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    body {
       margin: 0;
-      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-family: var(--font);
+      padding-bottom: 92px;
       min-height: 100vh;
-      overflow-x: hidden;
-      transition: background 0.25s ease, color 0.25s ease;
     }
 
-    /* Contentor estilo App Nativo centralizado no desktop */
-    .app-shell {
-      width: 100%;
-      max-width: 480px;
-      min-height: 100vh;
+    .app {
+      max-width: 520px;
       margin: 0 auto;
-      background: var(--bg);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 18px);
+      padding: 16px;
     }
 
-    @media (min-width: 520px) {
-      .app-shell {
-        box-shadow: 0 0 60px rgba(0, 0, 0, 0.12);
-        border-left: 1px solid var(--border);
-        border-right: 1px solid var(--border);
-      }
-    }
-
-    /* =========================================================
-       CABEÇALHO SUPERIOR
-       ========================================================= */
-    .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      height: var(--header-h);
-      padding: 0 16px;
+    header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: color-mix(in srgb, var(--bg) 82%, transparent);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
     }
 
     .brand {
@@ -133,89 +68,63 @@
       gap: 10px;
     }
 
-    .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      flex-shrink: 0;
-      box-shadow: var(--shadow-sm);
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--work), var(--sleep), var(--free));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: #fff;
+      letter-spacing: -0.5px;
+      box-shadow: var(--shadow);
     }
 
-    .brand-text h1 {
+    .brand h1 {
       margin: 0;
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-size: 20px;
       line-height: 1.1;
     }
 
-    .brand-text span {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .xp-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 6px 10px;
-      border-radius: 999px;
+    .brand small {
+      color: var(--muted);
       font-size: 12px;
-      font-weight: 700;
-      box-shadow: var(--shadow-sm);
     }
 
     .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
       background: var(--surface);
+      border: 1px solid var(--border);
       color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 15px;
       cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.15s ease, background 0.2s ease;
     }
 
-    .icon-btn:active {
-      transform: scale(0.92);
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
     }
 
-    /* =========================================================
-       CONTEÚDO / SEPARADORES
-       ========================================================= */
-    .app-content {
-      padding: 14px 16px 24px;
-      flex: 1;
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--free);
+      margin-right: 6px;
     }
 
-    .tab-panel {
-      display: none;
-      animation: fadeSlide 0.24s ease;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Cartões reutilizáveis */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -225,59 +134,37 @@
       box-shadow: var(--shadow);
     }
 
-    .card-title-row {
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
     }
 
-    .card-title {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .tab {
+      display: none;
     }
 
-    .muted {
-      color: var(--text-muted);
-      font-size: 12.5px;
-      margin: 0;
-      line-height: 1.45;
+    .tab.active {
+      display: block;
     }
 
-    /* =========================================================
-       SEPARADOR 1: HOJE (DONUT SVG & PILARES)
-       ========================================================= */
-    .donut-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 4px 0 8px;
-    }
-
-    .donut-box {
+    /* Ring chart */
+    .chart-wrap {
       position: relative;
-      width: 224px;
-      height: 224px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 220px;
+      height: 220px;
+      margin: 8px auto 12px;
     }
 
-    .donut-svg {
+    .chart-wrap svg {
       width: 100%;
       height: 100%;
       transform: rotate(-90deg);
     }
 
-    .donut-segment {
-      transition: stroke-dasharray 0.35s cubic-bezier(.4,0,.2,1), stroke-dashoffset 0.35s cubic-bezier(.4,0,.2,1);
-    }
-
-    .donut-center {
+    .chart-center {
       position: absolute;
       inset: 0;
       display: flex;
@@ -286,1708 +173,811 @@
       justify-content: center;
       text-align: center;
       pointer-events: none;
-      padding: 20px;
     }
 
-    .donut-score {
-      font-size: 38px;
+    .chart-center .big {
+      font-size: 32px;
       font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1;
+      line-height: 1.05;
     }
 
-    .donut-label {
+    .chart-center .label {
       font-size: 12px;
-      font-weight: 700;
-      margin-top: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--free-soft);
-      color: var(--free);
+      color: var(--muted);
+      margin-top: 4px;
     }
 
-    .donut-label.warn {
-      background: var(--inv-soft);
-      color: var(--inv);
-    }
-
-    .donut-label.bad {
-      background: var(--danger-soft);
-      color: var(--danger);
-    }
-
-    .donut-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 6px;
-    }
-
-    .legend-grid {
-      width: 100%;
+    .legend {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
     }
 
     .legend-item {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 7px 10px;
-      background: var(--surface-2);
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 600;
+      gap: 6px;
     }
 
-    .legend-left {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
       flex-shrink: 0;
     }
 
-    .alert-banner {
+    .alert {
       display: none;
       margin-top: 12px;
       padding: 10px 12px;
-      border-radius: 14px;
-      background: var(--danger-soft);
-      color: var(--danger);
-      font-size: 12.5px;
+      border-radius: 12px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      font-size: 13px;
       font-weight: 600;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
     }
 
-    .alert-banner.show {
-      display: flex;
+    [data-theme="light"] .alert {
+      color: #b91c1c;
     }
 
-    /* Botões de ação rápida */
-    .quick-actions {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 10px;
+    .alert.show {
+      display: block;
+    }
+
+    /* Controls */
+    .control {
       margin-bottom: 14px;
+    }
+
+    .control:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .control-row {
+      display: grid;
+      grid-template-columns: 44px 1fr 44px;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .step-btn {
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--work);
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
     }
 
     .btn {
       border: none;
-      border-radius: 14px;
-      padding: 13px 16px;
+      border-radius: 12px;
+      padding: 12px 14px;
       font-size: 14px;
       font-weight: 700;
-      font-family: var(--font);
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      transition: transform 0.14s ease, filter 0.15s ease, background 0.2s ease;
+      color: #fff;
+      background: var(--work);
     }
 
-    .btn:active {
-      transform: scale(0.96);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--work), var(--sleep));
-      color: #ffffff;
-      box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.55);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .btn-success {
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #ffffff;
-      box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.45);
-    }
-
-    .btn-danger {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border: 1px solid transparent;
-    }
-
-    .btn-sm {
-      padding: 8px 12px;
-      font-size: 12.5px;
-      border-radius: 10px;
-    }
-
-    /* Cartões de Pilares */
-    .pillar-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .pillar-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .pillar-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .pillar-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 19px;
-      flex-shrink: 0;
-    }
-
-    .pillar-name {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    .pillar-meta {
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    .pillar-value {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .pillar-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .step-btn {
-      height: 36px;
-      min-width: 56px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
+    .btn.secondary {
       background: var(--surface-2);
       color: var(--text);
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: transform 0.12s ease, background 0.15s ease;
+      border: 1px solid var(--border);
     }
 
-    .step-btn:active {
-      transform: scale(0.92);
+    .btn.success {
+      background: var(--free);
     }
 
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--border);
-      outline: none;
+    .btn.danger {
+      background: var(--danger);
     }
 
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--thumb-color, var(--work));
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-      border: 3px solid var(--surface);
-    }
-
-    input[type="range"]::-moz-range-thumb {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--thumb-color, var(--work));
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-      border: 3px solid var(--surface);
-    }
-
-    /* Micro-hábitos 3F + 3H + 3S */
-    .collapsible-btn {
-      width: 100%;
-      background: none;
-      border: none;
-      padding: 0;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      font-family: var(--font);
-    }
-
-    .habit-body {
-      margin-top: 14px;
+    /* Habits */
+    .habits-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1fr 1fr 1fr;
       gap: 8px;
     }
 
-    .habit-body.collapsed {
-      display: none;
-    }
-
-    .habit-chip {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      border-radius: 14px;
-      padding: 10px 6px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text);
-      text-align: center;
-      transition: all 0.16s ease;
-    }
-
-    .habit-chip .emoji {
-      font-size: 18px;
-    }
-
-    .habit-chip small {
-      font-size: 9.5px;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .habit-chip.done {
-      background: var(--free-soft);
-      border-color: var(--free);
-      color: var(--free);
-    }
-
-    .habit-chip.done small {
-      color: var(--free);
-    }
-
-    /* =========================================================
-       SEPARADOR 2: CRONÓMETRO
-       ========================================================= */
-    .pillar-selector {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .sel-btn {
-      padding: 11px 10px;
-      border-radius: 14px;
-      border: 1.5px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.16s ease;
-    }
-
-    .sel-btn.active[data-p="work"] { border-color: var(--work); background: var(--work-soft); color: var(--work); }
-    .sel-btn.active[data-p="sleep"] { border-color: var(--sleep); background: var(--sleep-soft); color: var(--sleep); }
-    .sel-btn.active[data-p="free"] { border-color: var(--free); background: var(--free-soft); color: var(--free); }
-    .sel-btn.active[data-p="inv"] { border-color: var(--inv); background: var(--inv-soft); color: var(--inv); }
-
-    .mode-pills {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-
-    .mode-pill {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .mode-pill.active {
-      background: var(--text);
-      color: var(--surface);
-      border-color: var(--text);
-    }
-
-    .timer-display-wrap {
-      text-align: center;
-      padding: 18px 0 22px;
-    }
-
-    .timer-display {
-      font-size: 56px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.03em;
-      line-height: 1;
-    }
-
-    .timer-status {
-      margin-top: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .timer-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    /* =========================================================
-       SEPARADOR 3: EVOLUÇÃO & GAMIFICAÇÃO
-       ========================================================= */
-    .level-hero {
-      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #059669 100%);
-      color: #ffffff;
-      border: none;
-    }
-
-    .level-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .level-num {
-      font-size: 26px;
-      font-weight: 800;
-      line-height: 1.1;
-    }
-
-    .level-title {
-      font-size: 13px;
-      opacity: 0.9;
-      font-weight: 600;
-    }
-
-    .streak-badge {
-      background: rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(8px);
-      padding: 8px 12px;
-      border-radius: 14px;
-      text-align: center;
-      font-weight: 800;
-      font-size: 15px;
-    }
-
-    .streak-badge small {
-      display: block;
-      font-size: 10px;
-      font-weight: 600;
-      opacity: 0.9;
-    }
-
-    .xp-bar-track {
-      width: 100%;
-      height: 10px;
-      background: rgba(255, 255, 255, 0.24);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-
-    .xp-bar-fill {
-      height: 100%;
-      background: #ffffff;
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-
-    .xp-bar-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11.5px;
-      margin-top: 6px;
-      opacity: 0.92;
-      font-weight: 600;
-    }
-
-    /* Gráfico de barras últimos 7 dias */
-    .bars-chart {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 8px;
-      align-items: end;
-      height: 140px;
-      padding-top: 16px;
-    }
-
-    .bar-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      height: 100%;
-      justify-content: flex-end;
-      gap: 6px;
-    }
-
-    .bar-val {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .bar-track {
-      width: 100%;
-      max-width: 28px;
-      height: 92px;
-      background: var(--surface-2);
-      border-radius: 999px;
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      width: 100%;
-      border-radius: 999px;
-      background: linear-gradient(180deg, var(--free), var(--work));
-      transition: height 0.4s ease;
-    }
-
-    .bar-day {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    /* Medalhas / Conquistas */
-    .badges-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .ach-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      opacity: 0.52;
-      filter: grayscale(0.8);
-      transition: all 0.25s ease;
-    }
-
-    .ach-card.unlocked {
-      opacity: 1;
-      filter: none;
-      background: var(--surface);
-      border-color: var(--free);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .ach-icon {
-      font-size: 24px;
-    }
-
-    .ach-title {
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .ach-desc {
-      font-size: 11px;
-      color: var(--text-muted);
-      line-height: 1.3;
-    }
-
-    /* Metas personalizadas */
-    .goals-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .goal-input-box {
+    .habit {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 8px 10px;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s, background 0.15s, border-color 0.15s;
     }
 
-    .goal-input-box label {
-      display: block;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 4px;
+    .habit:active {
+      transform: scale(0.96);
     }
 
-    .goal-input-box input {
-      width: 100%;
-      border: none;
-      background: transparent;
+    .habit.done {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: var(--free);
       color: var(--text);
-      font-size: 16px;
+    }
+
+    .habit .tag {
       font-weight: 800;
-      outline: none;
-      font-family: var(--font);
+      display: block;
+      margin-bottom: 2px;
     }
 
-    /* =========================================================
-       SEPARADOR 4: PUBLICAR (PWA & PLAY STORE)
-       ========================================================= */
-    .code-box {
-      background: #0f172a;
-      color: #e2e8f0;
-      border-radius: 14px;
-      padding: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11.5px;
-      line-height: 1.45;
-      overflow-x: auto;
-      max-height: 200px;
-      margin: 10px 0;
-      white-space: pre;
-      border: 1px solid #1e293b;
-    }
-
-    .steps-list {
-      margin: 8px 0 0;
-      padding-left: 18px;
-      font-size: 13px;
-      line-height: 1.55;
-      color: var(--text-muted);
-    }
-
-    .steps-list li {
-      margin-bottom: 6px;
-    }
-
-    .steps-list strong {
-      color: var(--text);
-    }
-
-    .btn-row {
-      display: flex;
+    /* Timer */
+    .pillar-select {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
       gap: 8px;
-      flex-wrap: wrap;
+      margin-bottom: 12px;
     }
 
-    /* =========================================================
-       NAVEGAÇÃO INFERIOR FIXA
-       ========================================================= */
-    .bottom-nav {
+    .chip {
+      padding: 10px 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      border-color: var(--work);
+      background: rgba(59, 130, 246, 0.2);
+    }
+
+    .timer-display {
+      text-align: center;
+      font-size: 48px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      margin: 18px 0;
+      letter-spacing: 1px;
+    }
+
+    /* Stats & history */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-box .val {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .stat-box .lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .xp-bar {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .xp-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--work), var(--free));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    /* Badges */
+    .badges {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .badge {
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      opacity: 0.45;
+    }
+
+    .badge.unlocked {
+      opacity: 1;
+      border-color: var(--free);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    /* Bottom Nav */
+    nav {
       position: fixed;
       bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      height: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
-      padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
-      background: color-mix(in srgb, var(--surface) 92%, transparent);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      left: 0;
+      right: 0;
+      background: var(--surface);
       border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      z-index: 20;
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 520px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      z-index: 40;
+      gap: 6px;
     }
 
     .nav-btn {
-      border: none;
       background: transparent;
-      color: var(--text-muted);
-      border-radius: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      font-size: 11px;
-      font-weight: 700;
-      font-family: var(--font);
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 4px;
+      border-radius: 10px;
       cursor: pointer;
-      transition: color 0.16s ease, background 0.16s ease;
-    }
-
-    .nav-btn svg {
-      width: 22px;
-      height: 22px;
-      stroke-width: 2.1;
     }
 
     .nav-btn.active {
-      color: var(--work);
-      background: var(--work-soft);
-    }
-
-    /* =========================================================
-       TOAST DE NOTIFICAÇÕES
-       ========================================================= */
-    .toast-wrap {
-      position: fixed;
-      top: 74px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 32px);
-      max-width: 440px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      pointer-events: none;
-      z-index: 100;
+      color: var(--text);
+      background: var(--surface-2);
     }
 
     .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
       background: #0f172a;
-      color: #ffffff;
-      padding: 12px 14px;
-      border-radius: 14px;
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      animation: toastIn 0.25s ease;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease;
+      z-index: 50;
+      pointer-events: none;
     }
 
-    [data-theme="dark"] .toast {
-      background: #f8fafc;
-      color: #0f172a;
-    }
-
-    @keyframes toastIn {
-      from { opacity: 0; transform: translateY(-10px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Cabeçalho -->
-    <header class="app-header">
+  <div class="toast" id="toast">Guardado automaticamente</div>
+
+  <div class="app">
+    <header>
       <div class="brand">
-        <svg class="brand-logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Logo 8+8+8">
-          <rect width="120" height="120" rx="28" fill="#0f172a"/>
-          <circle cx="60" cy="60" r="38" fill="none" stroke="#4f46e5" stroke-width="14" stroke-dasharray="74 165" stroke-dashoffset="0" stroke-linecap="round"/>
-          <circle cx="60" cy="60" r="38" fill="none" stroke="#8b5cf6" stroke-width="14" stroke-dasharray="74 165" stroke-dashoffset="-80" stroke-linecap="round"/>
-          <circle cx="60" cy="60" r="38" fill="none" stroke="#10b981" stroke-width="14" stroke-dasharray="74 165" stroke-dashoffset="-160" stroke-linecap="round"/>
-          <text x="60" y="66" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="19" fill="#ffffff">8+8+8</text>
-        </svg>
-        <div class="brand-text">
-          <h1>8+8+8</h1>
-          <span>Equilíbrio Diário</span>
+        <div class="brand-badge">8+8+8</div>
+        <div>
+          <h1>Regra 8+8+8</h1>
+          <small id="todayLabel"></small>
         </div>
       </div>
-      <div class="header-actions">
-        <div class="xp-pill" id="headerXpPill">⭐ Nv. 1 · 0 XP</div>
-        <button class="icon-btn" id="themeToggle" title="Alternar modo claro/escuro" aria-label="Alternar tema">
-          <span id="themeIcon">🌙</span>
-        </button>
-      </div>
+      <button class="icon-btn" id="themeBtn" aria-label="Alternar tema">🌙</button>
     </header>
 
-    <!-- Notificações (Toasts) -->
-    <div class="toast-wrap" id="toastWrap"></div>
+    <div class="status-bar">
+      <span><span class="status-dot"></span><span id="saveStatus">Dados sincronizados no dispositivo</span></span>
+      <span id="levelMini">Nível 1</span>
+    </div>
 
-    <!-- Conteúdo Principal -->
-    <main class="app-content">
-      <!-- ================= SEPARADOR 1: HOJE ================= -->
-      <section class="tab-panel active" id="tab-hoje">
-        <div class="card">
-          <div class="donut-wrap">
-            <div class="donut-box">
-              <svg class="donut-svg" viewBox="0 0 200 200" aria-label="Gráfico das 24 horas do dia">
-                <circle cx="100" cy="100" r="78" fill="none" stroke="var(--border)" stroke-width="20"/>
-                <circle id="seg-work" class="donut-segment" cx="100" cy="100" r="78" fill="none" stroke="var(--work)" stroke-width="20" stroke-dasharray="0 490"/>
-                <circle id="seg-sleep" class="donut-segment" cx="100" cy="100" r="78" fill="none" stroke="var(--sleep)" stroke-width="20" stroke-dasharray="0 490"/>
-                <circle id="seg-free" class="donut-segment" cx="100" cy="100" r="78" fill="none" stroke="var(--free)" stroke-width="20" stroke-dasharray="0 490"/>
-                <circle id="seg-inv" class="donut-segment" cx="100" cy="100" r="78" fill="none" stroke="var(--inv)" stroke-width="20" stroke-dasharray="0 490"/>
-              </svg>
-              <div class="donut-center">
-                <div class="donut-score" id="balanceScore">100%</div>
-                <div class="donut-label" id="balanceStatus">Equilibrado</div>
-                <div class="donut-sub" id="totalHoursText">24,0 h distribuídas</div>
-              </div>
-            </div>
-
-            <div class="legend-grid">
-              <div class="legend-item">
-                <span class="legend-left"><span class="dot" style="background:var(--work)"></span>Trabalho</span>
-                <span id="leg-work">8,0 h</span>
-              </div>
-              <div class="legend-item">
-                <span class="legend-left"><span class="dot" style="background:var(--sleep)"></span>Sono</span>
-                <span id="leg-sleep">8,0 h</span>
-              </div>
-              <div class="legend-item">
-                <span class="legend-left"><span class="dot" style="background:var(--free)"></span>Tempo Livre</span>
-                <span id="leg-free">8,0 h</span>
-              </div>
-              <div class="legend-item">
-                <span class="legend-left"><span class="dot" style="background:var(--inv)"></span>Invisíveis</span>
-                <span id="leg-inv">0,0 h</span>
-              </div>
-            </div>
-
-            <div class="alert-banner" id="over24Alert">
-              ⚠️ <span id="over24Text">Ultrapassou as 24h do dia! Ajuste Trabalho, Sono ou Invisíveis.</span>
-            </div>
+    <!-- ABA HOJE -->
+    <section id="tab-hoje" class="tab active">
+      <div class="card">
+        <div class="chart-wrap">
+          <svg viewBox="0 0 120 120" aria-label="Distribuição das 24 horas">
+            <circle cx="60" cy="60" r="46" fill="none" stroke="var(--surface-2)" stroke-width="14"></circle>
+            <circle id="arc-work" cx="60" cy="60" r="46" fill="none" stroke="var(--work)" stroke-width="14" stroke-dasharray="0 300"></circle>
+            <circle id="arc-sleep" cx="60" cy="60" r="46" fill="none" stroke="var(--sleep)" stroke-width="14" stroke-dasharray="0 300"></circle>
+            <circle id="arc-tasks" cx="60" cy="60" r="46" fill="none" stroke="var(--tasks)" stroke-width="14" stroke-dasharray="0 300"></circle>
+            <circle id="arc-free" cx="60" cy="60" r="46" fill="none" stroke="var(--free)" stroke-width="14" stroke-dasharray="0 300"></circle>
+          </svg>
+          <div class="chart-center">
+            <div class="big" id="freeDisplay">8,0 h</div>
+            <div class="label" id="freeLabel">Tempo livre real</div>
           </div>
         </div>
 
-        <div class="quick-actions">
-          <button class="btn btn-secondary" id="btnPreset888">↺ Padrão 8+8+8</button>
-          <button class="btn btn-primary" id="btnSaveDay">✓ Guardar Dia (+40 XP)</button>
+        <div class="legend">
+          <div class="legend-item"><span class="swatch" style="background:var(--work)"></span>Trabalho: <strong id="legWork">8,0 h</strong></div>
+          <div class="legend-item"><span class="swatch" style="background:var(--sleep)"></span>Sono: <strong id="legSleep">8,0 h</strong></div>
+          <div class="legend-item"><span class="swatch" style="background:var(--tasks)"></span>Deslocações/Tarefas: <strong id="legTasks">0,0 h</strong></div>
+          <div class="legend-item"><span class="swatch" style="background:var(--free)"></span>Livre real: <strong id="legFree">8,0 h</strong></div>
         </div>
 
-        <!-- Cartões dos 4 Pilares -->
-        <div class="pillar-card">
-          <div class="pillar-top">
-            <div class="pillar-info">
-              <div class="pillar-badge" style="background:var(--work-soft); color:var(--work)">💼</div>
-              <div>
-                <div class="pillar-name">Trabalho</div>
-                <div class="pillar-meta">Meta diária: <span id="metaLblWork">8</span> h</div>
-              </div>
-            </div>
-            <div class="pillar-value" style="color:var(--work)" id="val-work">8,0 h</div>
-          </div>
-          <div class="pillar-controls">
-            <button class="step-btn" data-adjust="work" data-delta="-0.5">-30m</button>
-            <input type="range" id="range-work" min="0" max="16" step="0.5" value="8" style="--thumb-color:var(--work)">
-            <button class="step-btn" data-adjust="work" data-delta="0.5">+30m</button>
-          </div>
-        </div>
+        <div id="overflowAlert" class="alert"></div>
+      </div>
 
-        <div class="pillar-card">
-          <div class="pillar-top">
-            <div class="pillar-info">
-              <div class="pillar-badge" style="background:var(--sleep-soft); color:var(--sleep)">🌙</div>
-              <div>
-                <div class="pillar-name">Sono</div>
-                <div class="pillar-meta">Meta diária: <span id="metaLblSleep">8</span> h</div>
-              </div>
-            </div>
-            <div class="pillar-value" style="color:var(--sleep)" id="val-sleep">8,0 h</div>
-          </div>
-          <div class="pillar-controls">
-            <button class="step-btn" data-adjust="sleep" data-delta="-0.5">-30m</button>
-            <input type="range" id="range-sleep" min="3" max="12" step="0.5" value="8" style="--thumb-color:var(--sleep)">
-            <button class="step-btn" data-adjust="sleep" data-delta="0.5">+30m</button>
+      <div class="card">
+        <h2>Ajustar Horas do Dia</h2>
+
+        <div class="control">
+          <div class="control-top"><span>💼 Trabalho</span><span id="valWork">8,0 h</span></div>
+          <div class="control-row">
+            <button class="step-btn" data-key="work" data-delta="-0.5">−</button>
+            <input type="range" id="rangeWork" min="0" max="16" step="0.5" value="8" />
+            <button class="step-btn" data-key="work" data-delta="0.5">+</button>
           </div>
         </div>
 
-        <div class="pillar-card">
-          <div class="pillar-top">
-            <div class="pillar-info">
-              <div class="pillar-badge" style="background:var(--inv-soft); color:var(--inv)">🚗</div>
-              <div>
-                <div class="pillar-name">Horas Invisíveis</div>
-                <div class="pillar-meta">Deslocações, compras e tarefas</div>
-              </div>
-            </div>
-            <div class="pillar-value" style="color:var(--inv)" id="val-inv">0,0 h</div>
-          </div>
-          <div class="pillar-controls">
-            <button class="step-btn" data-adjust="inv" data-delta="-0.5">-30m</button>
-            <input type="range" id="range-inv" min="0" max="8" step="0.5" value="0" style="--thumb-color:var(--inv)">
-            <button class="step-btn" data-adjust="inv" data-delta="0.5">+30m</button>
+        <div class="control">
+          <div class="control-top"><span>😴 Sono</span><span id="valSleep">8,0 h</span></div>
+          <div class="control-row">
+            <button class="step-btn" data-key="sleep" data-delta="-0.5">−</button>
+            <input type="range" id="rangeSleep" min="3" max="12" step="0.5" value="8" />
+            <button class="step-btn" data-key="sleep" data-delta="0.5">+</button>
           </div>
         </div>
 
-        <div class="pillar-card">
-          <div class="pillar-top">
-            <div class="pillar-info">
-              <div class="pillar-badge" style="background:var(--free-soft); color:var(--free)">🌿</div>
-              <div>
-                <div class="pillar-name">Tempo Livre Real</div>
-                <div class="pillar-meta">Calculado automaticamente (24h restante)</div>
-              </div>
-            </div>
-            <div class="pillar-value" style="color:var(--free)" id="val-free">8,0 h</div>
-          </div>
-          <p class="muted" id="freeAdvice">Excelente! Tem as 8h completas disponíveis para vida pessoal, saúde e lazer.</p>
-        </div>
-
-        <!-- Micro-hábitos 3F + 3H + 3S -->
-        <div class="card">
-          <button class="collapsible-btn" id="toggleHabits">
-            <h3 class="card-title">✨ Micro-hábitos 3F + 3H + 3S</h3>
-            <span class="muted" id="habitsCountLabel">0/9 · +10 XP cada ▾</span>
-          </button>
-          <div class="habit-body" id="habitsGrid"></div>
-        </div>
-      </section>
-
-      <!-- ================= SEPARADOR 2: CRONÓMETRO ================= -->
-      <section class="tab-panel" id="tab-cronometro">
-        <div class="card">
-          <h3 class="card-title" style="margin-bottom:12px;">⏱️ Registo em Tempo Real</h3>
-          <p class="muted" style="margin-bottom:14px;">Escolha o pilar, inicie o cronómetro e adicione o tempo diretamente ao seu dia de Hoje (+XP).</p>
-
-          <div class="pillar-selector" id="timerPillarSelector">
-            <button class="sel-btn active" data-p="work">💼 Trabalho</button>
-            <button class="sel-btn" data-p="sleep">🌙 Sono</button>
-            <button class="sel-btn" data-p="free">🌿 Tempo Livre</button>
-            <button class="sel-btn" data-p="inv">🚗 Invisíveis</button>
-          </div>
-
-          <div class="mode-pills" id="timerModePills">
-            <button class="mode-pill active" data-mode="free">Livre</button>
-            <button class="mode-pill" data-mode="25">Foco 25m</button>
-            <button class="mode-pill" data-mode="50">Foco 50m</button>
-          </div>
-
-          <div class="timer-display-wrap">
-            <div class="timer-display" id="timerDisplay">00:00:00</div>
-            <div class="timer-status" id="timerStatus">Pronto para iniciar</div>
-          </div>
-
-          <div class="timer-actions">
-            <button class="btn btn-primary" id="btnTimerToggle">▶ Iniciar</button>
-            <button class="btn btn-secondary" id="btnTimerReset">↺ Reiniciar</button>
-          </div>
-          <div style="margin-top:10px;">
-            <button class="btn btn-success" id="btnTimerCommit" style="width:100%;">＋ Adicionar ao Hoje (+XP)</button>
+        <div class="control">
+          <div class="control-top"><span>🚗 Deslocações e Tarefas</span><span id="valTasks">0,0 h</span></div>
+          <div class="control-row">
+            <button class="step-btn" data-key="tasks" data-delta="-0.5">−</button>
+            <input type="range" id="rangeTasks" min="0" max="8" step="0.5" value="0" />
+            <button class="step-btn" data-key="tasks" data-delta="0.5">+</button>
           </div>
         </div>
 
-        <div class="card">
-          <h3 class="card-title" style="margin-bottom:6px;">💡 Dica de Mecânica</h3>
-          <p class="muted">O cronómetro guarda o estado no seu telemóvel. Mesmo que feche ou recarregue o separador, o tempo decorrido não se perde.</p>
+        <div class="btn-row">
+          <button class="btn secondary" id="resetIdealBtn">Padrão 8+8+8</button>
+          <button class="btn success" id="saveDayBtn">Registar Dia (+40 XP)</button>
         </div>
-      </section>
+      </div>
 
-      <!-- ================= SEPARADOR 3: EVOLUÇÃO ================= -->
-      <section class="tab-panel" id="tab-evolucao">
-        <div class="card level-hero">
-          <div class="level-top">
-            <div>
-              <div class="level-title" id="levelTitle">Iniciante do Equilíbrio</div>
-              <div class="level-num" id="levelNumber">Nível 1</div>
-            </div>
-            <div class="streak-badge">
-              🔥 <span id="streakCount">0</span>
-              <small>dias seguidos</small>
-            </div>
-          </div>
-          <div class="xp-bar-track">
-            <div class="xp-bar-fill" id="xpBarFill" style="width:0%"></div>
-          </div>
-          <div class="xp-bar-meta">
-            <span id="xpCurrentText">0 XP</span>
-            <span id="xpNextText">Próx. nível: 200 XP</span>
-          </div>
+      <div class="card">
+        <h2>Hábitos 3F + 3H + 3S <small style="color:var(--muted);font-weight:500">+10 XP cada</small></h2>
+        <div class="habits-grid" id="habitsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ABA CRONÓMETRO -->
+    <section id="tab-timer" class="tab">
+      <div class="card">
+        <h2>Cronómetro em Tempo Real</h2>
+        <div class="pillar-select" id="pillarSelect">
+          <button class="chip active" data-pillar="work">💼 Trabalho</button>
+          <button class="chip" data-pillar="sleep">😴 Sono</button>
+          <button class="chip" data-pillar="tasks">🚗 Tarefas</button>
         </div>
 
-        <div class="card">
-          <div class="card-title-row">
-            <h3 class="card-title">📊 Últimos 7 dias (Equilíbrio)</h3>
-            <span class="muted">Meta: ≥ 85%</span>
-          </div>
-          <div class="bars-chart" id="weeklyChart"></div>
+        <div class="pillar-select" id="modeSelect">
+          <button class="chip active" data-mode="0">Livre</button>
+          <button class="chip" data-mode="1500">25 min</button>
+          <button class="chip" data-mode="3000">50 min</button>
         </div>
 
-        <div class="card">
-          <h3 class="card-title" style="margin-bottom:12px;">🏆 Conquistas & Medalhas</h3>
-          <div class="badges-grid" id="badgesGrid"></div>
-        </div>
+        <div class="timer-display" id="timerDisplay">00:00:00</div>
 
-        <div class="card">
-          <h3 class="card-title" style="margin-bottom:6px;">🎯 Metas Personalizadas</h3>
-          <p class="muted" style="margin-bottom:12px;">Adapte a regra 8+8+8 à sua rotina real (ex.: 7,5h de sono).</p>
-          <div class="goals-grid">
-            <div class="goal-input-box">
-              <label for="goalWork">Trabalho (h)</label>
-              <input type="number" id="goalWork" min="1" max="14" step="0.5" value="8">
-            </div>
-            <div class="goal-input-box">
-              <label for="goalSleep">Sono (h)</label>
-              <input type="number" id="goalSleep" min="4" max="12" step="0.5" value="8">
-            </div>
-            <div class="goal-input-box">
-              <label for="goalFree">Livre (h)</label>
-              <input type="number" id="goalFree" min="1" max="14" step="0.5" value="8">
-            </div>
-          </div>
-          <button class="btn btn-secondary btn-sm" id="btnSaveGoals" style="width:100%;">Guardar Metas</button>
+        <div class="btn-row">
+          <button class="btn" id="timerStartBtn">Iniciar</button>
+          <button class="btn secondary" id="timerResetBtn">Zerar</button>
         </div>
-      </section>
-
-      <!-- ================= SEPARADOR 4: PUBLICAR ================= -->
-      <section class="tab-panel" id="tab-publicar">
-        <div class="card">
-          <h3 class="card-title" style="margin-bottom:6px;">📲 Instalar como App (PWA)</h3>
-          <p class="muted" style="margin-bottom:12px;">Instale o 8+8+8 no ecrã inicial do smartphone para abrir em ecrã inteiro e usar offline.</p>
-          <button class="btn btn-primary" id="btnInstallPwa" style="width:100%;">⬇ Instalar no Telemóvel</button>
-          <p class="muted" id="installHint" style="margin-top:8px; display:none;">No Android/Chrome: toque nos 3 pontos (⋮) → "Adicionar ao ecrã inicial". No iPhone/Safari: toque em Partilhar → "Adicionar ao ecrã principal".</p>
+        <div class="btn-row" style="grid-template-columns: 1fr;">
+          <button class="btn success" id="timerApplyBtn">Somar tempo ao dia de Hoje</button>
         </div>
+      </div>
+    </section>
 
-        <div class="card">
-          <h3 class="card-title" style="margin-bottom:10px;">💾 Backup & Dados</h3>
-          <div class="btn-row">
-            <button class="btn btn-secondary btn-sm" id="btnExport">Exportar (.json)</button>
-            <button class="btn btn-secondary btn-sm" id="btnImport">Importar (.json)</button>
-            <button class="btn btn-danger btn-sm" id="btnResetAll">Repor Tudo</button>
-          </div>
-          <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;">
+    <!-- ABA EVOLUÇÃO -->
+    <section id="tab-evolucao" class="tab">
+      <div class="card">
+        <h2>O Seu Progresso</h2>
+        <div class="stats-grid">
+          <div class="stat-box"><div class="val" id="statLevel">1</div><div class="lbl">Nível</div></div>
+          <div class="stat-box"><div class="val" id="statXP">0</div><div class="lbl">XP Total</div></div>
+          <div class="stat-box"><div class="val" id="statStreak">0</div><div class="lbl">Dias seguidos</div></div>
         </div>
-
-        <div class="card">
-          <div class="card-title-row">
-            <h3 class="card-title">📄 manifest.json</h3>
-            <button class="btn btn-secondary btn-sm" id="btnCopyManifest">Copiar</button>
-          </div>
-          <pre class="code-box" id="codeManifest"></pre>
+        <div style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between;">
+          <span>Progresso para o próximo nível</span>
+          <span id="xpProgressText">0 / 100 XP</span>
         </div>
+        <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+      </div>
 
-        <div class="card">
-          <div class="card-title-row">
-            <h3 class="card-title">⚙️ sw.js (Service Worker)</h3>
-            <button class="btn btn-secondary btn-sm" id="btnCopySw">Copiar</button>
-          </div>
-          <pre class="code-box" id="codeSw"></pre>
+      <div class="card">
+        <h2>Conquistas</h2>
+        <div class="badges" id="badgesGrid"></div>
+      </div>
+
+      <div class="card">
+        <h2>Histórico dos Últimos 7 Dias</h2>
+        <div id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- ABA DADOS -->
+    <section id="tab-dados" class="tab">
+      <div class="card">
+        <h2>Cópia de Segurança (localStorage)</h2>
+        <p style="font-size:13px;color:var(--muted);margin-top:0;">
+          Todos os seus dados são guardados automaticamente neste navegador. Pode exportar ou importar um ficheiro JSON quando quiser.
+        </p>
+        <div class="btn-row">
+          <button class="btn" id="exportBtn">Exportar JSON</button>
+          <button class="btn secondary" id="importBtn">Importar JSON</button>
         </div>
-
-        <div class="card">
-          <h3 class="card-title" style="margin-bottom:6px;">🚀 Levar à Google Play Store</h3>
-          <ol class="steps-list">
-            <li>Coloque <strong>index.html</strong>, <strong>manifest.json</strong>, <strong>sw.js</strong> e a logo (512×512 PNG) num domínio HTTPS (ex.: Netlify, Vercel ou GitHub Pages).</li>
-            <li><strong>Opção 1 (TWA / Bubblewrap):</strong> execute <code>bubblewrap init --manifest=https://seu-site/manifest.json</code> e depois <code>bubblewrap build</code> para gerar o ficheiro <code>.aab</code>.</li>
-            <li><strong>Opção 2 (Capacitor):</strong> execute <code>npm i @capacitor/core @capacitor/cli @capacitor/android</code>, copie este app para <code>www/</code> e rode <code>npx cap add android</code> e <code>npx cap open android</code>.</li>
-            <li>Suba o ficheiro <strong>.aab</strong> assinado na <strong>Google Play Console</strong> com a logo 8+8+8 como ícone e capa.</li>
-          </ol>
+        <input type="file" id="importFile" accept="application/json" style="display:none" />
+        <div class="btn-row" style="grid-template-columns:1fr;margin-top:10px;">
+          <button class="btn danger" id="wipeBtn">Apagar todos os dados locais</button>
         </div>
-      </section>
-    </main>
+      </div>
 
-    <!-- Barra de Navegação Inferior Fixa -->
-    <nav class="bottom-nav" aria-label="Navegação principal">
-      <button class="nav-btn active" data-tab="hoje">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        <span>Hoje</span>
-      </button>
-      <button class="nav-btn" data-tab="cronometro">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6M12 2v3"/></svg>
-        <span>Cronómetro</span>
-      </button>
-      <button class="nav-btn" data-tab="evolucao">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16v-4M12 16V8M18 16v-7"/></svg>
-        <span>Evolução</span>
-      </button>
-      <button class="nav-btn" data-tab="publicar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
-        <span>Publicar</span>
-      </button>
-    </nav>
+      <div class="card">
+        <h2>Publicar no GitHub Pages</h2>
+        <ol style="font-size:13px;color:var(--muted);padding-left:18px;margin:0;line-height:1.6;">
+          <li>Crie um repositório no GitHub (ex.: <strong>app-888</strong>).</li>
+          <li>Envie este ficheiro com o nome <strong>index.html</strong>.</li>
+          <li>Em <em>Settings → Pages</em>, escolha a branch <strong>main</strong> e clique em <strong>Save</strong>.</li>
+          <li>Abra o link gerado no telemóvel e toque em <em>Adicionar ao ecrã principal</em>.</li>
+        </ol>
+      </div>
+    </section>
   </div>
 
+  <nav>
+    <div class="nav-inner">
+      <button class="nav-btn active" data-tab="hoje">📊 Hoje</button>
+      <button class="nav-btn" data-tab="timer">⏱️ Timer</button>
+      <button class="nav-btn" data-tab="evolucao">🏆 Evolução</button>
+      <button class="nav-btn" data-tab="dados">💾 Dados</button>
+    </div>
+  </nav>
+
   <script>
-    /* =========================================================
-       8+8+8 APP — LÓGICA PRINCIPAL, GAMIFICAÇÃO & PERSISTÊNCIA
-       ========================================================= */
-    const STORAGE_KEY = 'app_888_state_v1';
-    const TIMER_KEY = 'app_888_timer_v1';
-    const CIRCUMFERENCE = 2 * Math.PI * 78; // ≈ 490.09
+    const STORAGE_KEY = "app_888_state_v1";
 
-    const HABITS_DEF = [
-      { id: 'f1', group: '3F', label: 'Família', emoji: '👨‍👩‍👧' },
-      { id: 'f2', group: '3F', label: 'Amigos', emoji: '🤝' },
-      { id: 'f3', group: '3F', label: 'Propósito', emoji: '🧭' },
-      { id: 'h1', group: '3H', label: 'Saúde', emoji: '🏃' },
-      { id: 'h2', group: '3H', label: 'Higiene', emoji: '🧼' },
-      { id: 'h3', group: '3H', label: 'Hobby', emoji: '🎨' },
-      { id: 's1', group: '3S', label: 'Espírito', emoji: '🧘' },
-      { id: 's2', group: '3S', label: 'Serviço', emoji: '💛' },
-      { id: 's3', group: '3S', label: 'Alegria', emoji: '😄' }
+    const HABITS = [
+      { id: "f1", tag: "F1", name: "Família" },
+      { id: "f2", tag: "F2", name: "Amigos" },
+      { id: "f3", tag: "F3", name: "Fé/Propósito" },
+      { id: "h1", tag: "H1", name: "Saúde" },
+      { id: "h2", tag: "H2", name: "Higiene" },
+      { id: "h3", tag: "H3", name: "Hobby" },
+      { id: "s1", tag: "S1", name: "Espírito" },
+      { id: "s2", tag: "S2", name: "Serviço" },
+      { id: "s3", tag: "S3", name: "Alegria" }
     ];
 
-    const ACHIEVEMENTS = [
-      { id: 'first_day', icon: '🌱', title: 'Primeiro Passo', desc: 'Guarde o seu 1.º dia.' },
-      { id: 'sacred_sleep', icon: '🌙', title: 'Sono Sagrado', desc: 'Guarde um dia com 8h+ de sono.' },
-      { id: 'zero_inv', icon: '⚡', title: 'Sem Invisíveis', desc: 'Dia guardado com 0h invisíveis.' },
-      { id: 'perfect_888', icon: '💎', title: 'Equilíbrio 8+8+8', desc: 'Atinja 100% de equilíbrio.' },
-      { id: 'streak_3', icon: '🔥', title: 'Sequência de 3', desc: 'Registe 3 dias seguidos.' },
-      { id: 'habits_all', icon: '👑', title: 'Mestre 3F+3H+3S', desc: 'Complete todos os 9 hábitos.' }
+    const BADGES = [
+      { id: "first_day", icon: "🌱", title: "Primeiro Registo", desc: "Registe o seu 1.º dia", check: s => s.history.length >= 1 },
+      { id: "streak_3", icon: "🔥", title: "Consistência", desc: "3 dias registados", check: s => s.streak >= 3 },
+      { id: "habits_5", icon: "✨", title: "Equilíbrio", desc: "5 hábitos num só dia", check: s => Object.values(s.today.habits).filter(Boolean).length >= 5 },
+      { id: "ideal_day", icon: "⚖️", title: "Dia 8+8+8", desc: "Trabalho e sono ≤ 8h, livre ≥ 6h", check: s => s.today.work <= 8 && s.today.sleep >= 7.5 && (24 - s.today.work - s.today.sleep - s.today.tasks) >= 6 },
+      { id: "xp_200", icon: "🏅", title: "Veterano", desc: "Alcance 200 XP", check: s => s.xp >= 200 },
+      { id: "all_habits", icon: "👑", title: "Mestre 3F·3H·3S", desc: "Complete todos os 9 hábitos", check: s => Object.values(s.today.habits).filter(Boolean).length === 9 }
     ];
 
-    const LEVELS = [
-      'Iniciante do Equilíbrio',
-      'Explorador das 24h',
-      'Guardião do Sono',
-      'Estratega do Tempo',
-      'Mestre 8+8+8'
-    ];
-
-    const MANIFEST_JSON = JSON.stringify({
-      name: "8+8+8 — Equilíbrio Diário",
-      short_name: "8+8+8",
-      description: "Gestão simples de 8h Trabalho, 8h Sono e 8h Vida Pessoal.",
-      start_url: "./index.html",
-      display: "standalone",
-      orientation: "portrait",
-      background_color: "#0f172a",
-      theme_color: "#4f46e5",
-      lang: "pt-PT",
-      icons: [
-        { src: "logo-192.png", sizes: "192x192", type: "image/png", purpose: "any maskable" },
-        { src: "logo-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" }
-      ]
-    }, null, 2);
-
-    const SW_CODE = `// Service Worker offline-first para 8+8+8 PWA
-const CACHE_NAME = '888-app-v1';
-const ASSETS = ['./', './index.html', './manifest.json'];
-
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)));
-  self.skipWaiting();
-});
-
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
-  );
-  self.clients.claim();
-});
-
-self.addEventListener('fetch', (e) => {
-  e.respondWith(
-    caches.match(e.request).then((res) => res || fetch(e.request))
-  );
-});`;
-
-    /* Utilitários */
-    const todayStr = () => new Date().toISOString().slice(0, 10);
-    const fmtH = (n) => `${n.toFixed(1).replace('.', ',')} h`;
-    const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
-
-    function defaultState() {
-      return {
-        theme: 'light',
-        work: 8,
-        sleep: 8,
-        inv: 0,
-        habits: {},
-        xp: 0,
-        streak: 0,
-        lastSavedDate: null,
-        history: [
-          { date: offsetDate(-6), label: 'D-6', score: 72 },
-          { date: offsetDate(-5), label: 'D-5', score: 80 },
-          { date: offsetDate(-4), label: 'D-4', score: 86 },
-          { date: offsetDate(-3), label: 'D-3', score: 78 },
-          { date: offsetDate(-2), label: 'D-2', score: 92 },
-          { date: offsetDate(-1), label: 'Ont.', score: 88 }
-        ],
-        unlocked: [],
-        goals: { work: 8, sleep: 8, free: 8 }
-      };
-    }
-
-    function offsetDate(days) {
+    function getTodayISO() {
       const d = new Date();
-      d.setDate(d.getDate() + days);
       return d.toISOString().slice(0, 10);
     }
 
+    function createDefaultState() {
+      return {
+        theme: "dark",
+        xp: 0,
+        streak: 0,
+        lastSavedDate: null,
+        today: {
+          date: getTodayISO(),
+          work: 8,
+          sleep: 8,
+          tasks: 0,
+          habits: {}
+        },
+        history: [],
+        timer: {
+          pillar: "work",
+          mode: 0,
+          running: false,
+          elapsedMs: 0,
+          startedAt: null
+        }
+      };
+    }
+
+    // LEITURA AUTOMÁTICA DO LOCAL STORAGE
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return defaultState();
-        return { ...defaultState(), ...JSON.parse(raw) };
-      } catch {
-        return defaultState();
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        const base = createDefaultState();
+        const merged = {
+          ...base,
+          ...parsed,
+          today: { ...base.today, ...(parsed.today || {}) },
+          timer: { ...base.timer, ...(parsed.timer || {}) },
+          history: Array.isArray(parsed.history) ? parsed.history : []
+        };
+        // Se mudou o dia, mantém histórico e reinicia apenas os hábitos de hoje
+        if (merged.today.date !== getTodayISO()) {
+          merged.today = {
+            date: getTodayISO(),
+            work: 8,
+            sleep: 8,
+            tasks: 0,
+            habits: {}
+          };
+        }
+        return merged;
+      } catch (e) {
+        console.warn("Erro ao ler localStorage, usando estado padrão:", e);
+        return createDefaultState();
       }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {}
     }
 
     let state = loadState();
-    let deferredInstallPrompt = null;
 
-    /* Notificações Toast */
-    function showToast(msg) {
-      const wrap = document.getElementById('toastWrap');
-      const el = document.createElement('div');
-      el.className = 'toast';
-      el.textContent = msg;
-      wrap.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transition = 'opacity 0.25s ease';
-        setTimeout(() => el.remove(), 260);
-      }, 2600);
-    }
-
-    /* Copiar texto compatível com qualquer navegador/iframe */
-    function copyText(text, label) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
+    // GRAVAÇÃO AUTOMÁTICA NO LOCAL STORAGE
+    function saveState(showFeedback = false) {
       try {
-        document.execCommand('copy');
-        showToast(`📋 ${label} copiado!`);
-      } catch {
-        showToast('Não foi possível copiar automaticamente.');
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        document.getElementById("saveStatus").textContent = `Guardado automaticamente (${hh}:${mm})`;
+        if (showFeedback) showToast("Dados guardados com sucesso");
+      } catch (e) {
+        console.error("Erro ao gravar no localStorage:", e);
+        document.getElementById("saveStatus").textContent = "Erro ao guardar localmente";
       }
-      ta.remove();
     }
 
-    /* Tema Claro / Escuro */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function fmtHours(v) {
+      return v.toFixed(1).replace(".", ",") + " h";
+    }
+
+    function clamp(v, min, max) {
+      return Math.min(max, Math.max(min, v));
+    }
+
     function applyTheme() {
-      document.documentElement.setAttribute('data-theme', state.theme);
-      document.getElementById('themeIcon').textContent = state.theme === 'dark' ? '☀️' : '🌙';
-      document.getElementById('metaThemeColor').setAttribute('content', state.theme === 'dark' ? '#0f172a' : '#4f46e5');
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("themeBtn").textContent = state.theme === "dark" ? "☀️" : "🌙";
     }
 
-    /* Cálculo de Equilíbrio (0–100%) */
-    function calcMetrics() {
-      const free = Math.max(0, 24 - state.work - state.sleep - state.inv);
-      const total = state.work + state.sleep + state.inv;
-      const excess = Math.max(0, total - 24);
+    function updateChart() {
+      const { work, sleep, tasks } = state.today;
+      const used = work + sleep + tasks;
+      const free = Math.max(0, 24 - used);
+      const excess = Math.max(0, used - 24);
 
-      const gW = state.goals.work || 8;
-      const gS = state.goals.sleep || 8;
-      const gF = state.goals.free || 8;
+      const C = 2 * Math.PI * 46; // ~289.03
+      const total = Math.max(24, used);
 
-      const penalty =
-        Math.abs(state.work - gW) * 6 +
-        Math.abs(state.sleep - gS) * 8 +
-        Math.abs(free - gF) * 6 +
-        state.inv * 4 +
-        excess * 14;
+      const wLen = (work / total) * C;
+      const sLen = (sleep / total) * C;
+      const tLen = (tasks / total) * C;
+      const fLen = (free / total) * C;
 
-      const score = Math.round(clamp(100 - penalty, 0, 100));
-      return { free, total, excess, score };
-    }
+      const arcW = document.getElementById("arc-work");
+      const arcS = document.getElementById("arc-sleep");
+      const arcT = document.getElementById("arc-tasks");
+      const arcF = document.getElementById("arc-free");
 
-    /* Nível e XP */
-    function getLevelInfo() {
-      const level = Math.floor(state.xp / 200) + 1;
-      const title = LEVELS[Math.min(level - 1, LEVELS.length - 1)];
-      const inLevelXp = state.xp % 200;
-      const pct = Math.min(100, (inLevelXp / 200) * 100);
-      return { level, title, inLevelXp, pct };
-    }
+      arcW.setAttribute("stroke-dasharray", `${wLen} ${C}`);
+      arcW.setAttribute("stroke-dashoffset", "0");
 
-    function addXP(amount, reason) {
-      const prevLevel = getLevelInfo().level;
-      state.xp += amount;
-      const nextLevel = getLevelInfo().level;
-      if (reason) showToast(`${reason} (+${amount} XP)`);
-      if (nextLevel > prevLevel) {
-        showToast(`🎉 Subiu para o Nível ${nextLevel}!`);
-      }
-      saveState();
-      renderHeaderAndEvolution();
-    }
+      arcS.setAttribute("stroke-dasharray", `${sLen} ${C}`);
+      arcS.setAttribute("stroke-dashoffset", `${-wLen}`);
 
-    function unlockAchievement(id) {
-      if (state.unlocked.includes(id)) return;
-      const a = ACHIEVEMENTS.find((x) => x.id === id);
-      if (!a) return;
-      state.unlocked.push(id);
-      addXP(25, `🏅 Conquista: ${a.title}`);
-    }
+      arcT.setAttribute("stroke-dasharray", `${tLen} ${C}`);
+      arcT.setAttribute("stroke-dashoffset", `${-(wLen + sLen)}`);
 
-    /* Renderização do separador HOJE */
-    function renderToday() {
-      const { free, total, excess, score } = calcMetrics();
+      arcF.setAttribute("stroke-dasharray", `${fLen} ${C}`);
+      arcF.setAttribute("stroke-dashoffset", `${-(wLen + sLen + tLen)}`);
 
-      document.getElementById('val-work').textContent = fmtH(state.work);
-      document.getElementById('val-sleep').textContent = fmtH(state.sleep);
-      document.getElementById('val-inv').textContent = fmtH(state.inv);
-      document.getElementById('val-free').textContent = fmtH(free);
+      document.getElementById("valWork").textContent = fmtHours(work);
+      document.getElementById("valSleep").textContent = fmtHours(sleep);
+      document.getElementById("valTasks").textContent = fmtHours(tasks);
 
-      document.getElementById('leg-work').textContent = fmtH(state.work);
-      document.getElementById('leg-sleep').textContent = fmtH(state.sleep);
-      document.getElementById('leg-inv').textContent = fmtH(state.inv);
-      document.getElementById('leg-free').textContent = fmtH(free);
+      document.getElementById("legWork").textContent = fmtHours(work);
+      document.getElementById("legSleep").textContent = fmtHours(sleep);
+      document.getElementById("legTasks").textContent = fmtHours(tasks);
+      document.getElementById("legFree").textContent = fmtHours(free);
 
-      document.getElementById('range-work').value = state.work;
-      document.getElementById('range-sleep').value = state.sleep;
-      document.getElementById('range-inv').value = state.inv;
+      document.getElementById("rangeWork").value = work;
+      document.getElementById("rangeSleep").value = sleep;
+      document.getElementById("rangeTasks").value = tasks;
 
-      document.getElementById('metaLblWork').textContent = state.goals.work;
-      document.getElementById('metaLblSleep').textContent = state.goals.sleep;
+      const freeDisplay = document.getElementById("freeDisplay");
+      const freeLabel = document.getElementById("freeLabel");
+      const alertEl = document.getElementById("overflowAlert");
 
-      document.getElementById('balanceScore').textContent = `${score}%`;
-      const lbl = document.getElementById('balanceStatus');
-      lbl.className = 'donut-label';
       if (excess > 0) {
-        lbl.textContent = 'Ultrapassou 24h';
-        lbl.classList.add('bad');
-      } else if (score >= 85) {
-        lbl.textContent = 'Equilibrado';
-      } else if (score >= 60) {
-        lbl.textContent = 'Atenção';
-        lbl.classList.add('warn');
+        freeDisplay.textContent = "-" + fmtHours(excess);
+        freeDisplay.style.color = "var(--danger)";
+        freeLabel.textContent = "Excesso sobre 24h";
+        alertEl.textContent = `Atenção: o seu dia ultrapassa as 24 horas em ${fmtHours(excess)}.`;
+        alertEl.classList.add("show");
       } else {
-        lbl.textContent = 'Falta Tempo';
-        lbl.classList.add('bad');
+        freeDisplay.textContent = fmtHours(free);
+        freeDisplay.style.color = "var(--free)";
+        freeLabel.textContent = "Tempo livre real";
+        alertEl.classList.remove("show");
       }
-
-      document.getElementById('totalHoursText').textContent =
-        excess > 0 ? `${fmtH(total)} (+${fmtH(excess)} excesso)` : '24,0 h distribuídas';
-
-      const alert = document.getElementById('over24Alert');
-      if (excess > 0) {
-        alert.classList.add('show');
-        document.getElementById('over24Text').textContent =
-          `Excesso de ${fmtH(excess)}! Reduza Trabalho, Sono ou Invisíveis.`;
-      } else {
-        alert.classList.remove('show');
-      }
-
-      const advice = document.getElementById('freeAdvice');
-      if (free >= 8) {
-        advice.textContent = 'Excelente! Tem 8h ou mais livres para vida pessoal, saúde e lazer.';
-      } else if (free >= 5) {
-        advice.textContent = 'Bom ritmo! Proteja o seu tempo livre evitando mais horas invisíveis.';
-      } else {
-        advice.textContent = 'Tempo livre curto hoje. Considere descansar bem e simplificar tarefas.';
-      }
-
-      /* Atualizar segmentos do Donut SVG */
-      const denom = Math.max(24, total);
-      const parts = [
-        { id: 'seg-work', val: state.work },
-        { id: 'seg-sleep', val: state.sleep },
-        { id: 'seg-free', val: free },
-        { id: 'seg-inv', val: state.inv }
-      ];
-      let offset = 0;
-      parts.forEach((p) => {
-        const len = (p.val / denom) * CIRCUMFERENCE;
-        const el = document.getElementById(p.id);
-        el.setAttribute('stroke-dasharray', `${Math.max(0, len)} ${CIRCUMFERENCE}`);
-        el.setAttribute('stroke-dashoffset', `${-offset}`);
-        offset += len;
-      });
     }
 
-    /* Renderização Micro-hábitos */
     function renderHabits() {
-      const grid = document.getElementById('habitsGrid');
-      grid.innerHTML = '';
-      let count = 0;
-      HABITS_DEF.forEach((h) => {
-        const done = !!state.habits[h.id];
-        if (done) count++;
-        const btn = document.createElement('button');
-        btn.className = `habit-chip ${done ? 'done' : ''}`;
-        btn.innerHTML = `<span class="emoji">${h.emoji}</span><span>${h.label}</span><small>${h.group}</small>`;
-        btn.addEventListener('click', () => {
-          state.habits[h.id] = !state.habits[h.id];
-          if (state.habits[h.id]) {
-            addXP(10, `✓ ${h.label}`);
-          } else {
-            saveState();
-          }
+      const grid = document.getElementById("habitsGrid");
+      grid.innerHTML = "";
+      HABITS.forEach(h => {
+        const done = !!state.today.habits[h.id];
+        const btn = document.createElement("button");
+        btn.className = "habit" + (done ? " done" : "");
+        btn.innerHTML = `<span class="tag">${h.tag} ${done ? "✓" : ""}</span>${h.name}`;
+        btn.addEventListener("click", () => {
+          const next = !state.today.habits[h.id];
+          state.today.habits[h.id] = next;
+          state.xp = Math.max(0, state.xp + (next ? 10 : -10));
+          saveState(false);
           renderHabits();
-          const totalDone = HABITS_DEF.filter((x) => state.habits[x.id]).length;
-          if (totalDone === 9) unlockAchievement('habits_all');
+          renderEvolution();
+          showToast(next ? `${h.name}: +10 XP` : `${h.name} desmarcado`);
         });
         grid.appendChild(btn);
       });
-      document.getElementById('habitsCountLabel').textContent = `${count}/9 · +10 XP cada ▾`;
     }
 
-    /* Renderização Cabeçalho & Evolução */
-    function renderHeaderAndEvolution() {
-      const info = getLevelInfo();
-      document.getElementById('headerXpPill').textContent = `⭐ Nv. ${info.level} · ${state.xp} XP`;
-      document.getElementById('levelNumber').textContent = `Nível ${info.level}`;
-      document.getElementById('levelTitle').textContent = info.title;
-      document.getElementById('streakCount').textContent = state.streak;
-      document.getElementById('xpBarFill').style.width = `${info.pct}%`;
-      document.getElementById('xpCurrentText').textContent = `${state.xp} XP total`;
-      document.getElementById('xpNextText').textContent = `Próx. nível: ${info.level * 200} XP`;
+    function renderEvolution() {
+      const level = Math.floor(state.xp / 100) + 1;
+      const inLevel = state.xp % 100;
+      document.getElementById("levelMini").textContent = `Nível ${level}`;
+      document.getElementById("statLevel").textContent = level;
+      document.getElementById("statXP").textContent = state.xp;
+      document.getElementById("statStreak").textContent = state.streak;
+      document.getElementById("xpProgressText").textContent = `${inLevel} / 100 XP`;
+      document.getElementById("xpFill").style.width = `${inLevel}%`;
 
-      /* Gráfico últimos 7 dias */
-      const chart = document.getElementById('weeklyChart');
-      chart.innerHTML = '';
-      const last7 = state.history.slice(-7);
-      last7.forEach((item) => {
-        const col = document.createElement('div');
-        col.className = 'bar-col';
-        col.innerHTML = `
-          <div class="bar-val">${item.score}%</div>
-          <div class="bar-track"><div class="bar-fill" style="height:${clamp(item.score, 6, 100)}%"></div></div>
-          <div class="bar-day">${item.label}</div>
-        `;
-        chart.appendChild(col);
+      const badgesGrid = document.getElementById("badgesGrid");
+      badgesGrid.innerHTML = "";
+      BADGES.forEach(b => {
+        const ok = b.check(state);
+        const div = document.createElement("div");
+        div.className = "badge" + (ok ? " unlocked" : "");
+        div.innerHTML = `<strong>${b.icon} ${b.title}</strong><br><span style="color:var(--muted)">${b.desc}</span>`;
+        badgesGrid.appendChild(div);
       });
 
-      /* Medalhas */
-      const bGrid = document.getElementById('badgesGrid');
-      bGrid.innerHTML = '';
-      ACHIEVEMENTS.forEach((a) => {
-        const unl = state.unlocked.includes(a.id);
-        const card = document.createElement('div');
-        card.className = `ach-card ${unl ? 'unlocked' : ''}`;
-        card.innerHTML = `
-          <div class="ach-icon">${a.icon}</div>
-          <div class="ach-title">${a.title}</div>
-          <div class="ach-desc">${a.desc}</div>
-        `;
-        bGrid.appendChild(card);
-      });
-
-      document.getElementById('goalWork').value = state.goals.work;
-      document.getElementById('goalSleep').value = state.goals.sleep;
-      document.getElementById('goalFree').value = state.goals.free;
-    }
-
-    /* Eventos Hoje */
-    ['work', 'sleep', 'inv'].forEach((key) => {
-      document.getElementById(`range-${key}`).addEventListener('input', (e) => {
-        state[key] = parseFloat(e.target.value);
-        saveState();
-        renderToday();
-      });
-    });
-
-    document.querySelectorAll('[data-adjust]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const key = btn.dataset.adjust;
-        const delta = parseFloat(btn.dataset.delta);
-        const min = key === 'sleep' ? 3 : 0;
-        const max = key === 'work' ? 16 : (key === 'sleep' ? 12 : 8);
-        state[key] = clamp(state[key] + delta, min, max);
-        saveState();
-        renderToday();
-      });
-    });
-
-    document.getElementById('btnPreset888').addEventListener('click', () => {
-      state.work = 8;
-      state.sleep = 8;
-      state.inv = 0;
-      saveState();
-      renderToday();
-      showToast('↺ Padrão 8+8+8 aplicado!');
-    });
-
-    document.getElementById('btnSaveDay').addEventListener('click', () => {
-      const { score, excess } = calcMetrics();
-      if (excess > 0) {
-        showToast('⚠️ Ajuste as horas para não ultrapassar 24h antes de guardar.');
+      const list = document.getElementById("historyList");
+      const items = [...state.history].slice(-7).reverse();
+      if (items.length === 0) {
+        list.innerHTML = `<p style="font-size:13px;color:var(--muted);margin:0;">Ainda não há dias registados. Toque em <strong>Registar Dia</strong> na aba Hoje.</p>`;
         return;
       }
-      const today = todayStr();
-      const idx = state.history.findIndex((h) => h.date === today);
-      if (idx >= 0) {
-        state.history[idx].score = score;
-        state.history[idx].label = 'Hoje';
-      } else {
-        state.history.push({ date: today, label: 'Hoje', score });
-        state.streak = state.lastSavedDate === offsetDate(-1) ? state.streak + 1 : Math.max(1, state.streak + 1);
-        state.lastSavedDate = today;
-      }
-      addXP(40, '✅ Dia guardado');
-      unlockAchievement('first_day');
-      if (state.sleep >= 8) unlockAchievement('sacred_sleep');
-      if (state.inv === 0) unlockAchievement('zero_inv');
-      if (score === 100) unlockAchievement('perfect_888');
-      if (state.streak >= 3) unlockAchievement('streak_3');
-      saveState();
-      renderHeaderAndEvolution();
-    });
+      list.innerHTML = items.map(it => {
+        const free = Math.max(0, 24 - it.work - it.sleep - it.tasks);
+        return `
+          <div class="history-item">
+            <strong>${it.date}</strong>
+            <span style="color:var(--muted)">T ${fmtHours(it.work)} · S ${fmtHours(it.sleep)} · D ${fmtHours(it.tasks)} · <span style="color:var(--free)">L ${fmtHours(free)}</span></span>
+          </div>
+        `;
+      }).join("");
+    }
 
-    document.getElementById('toggleHabits').addEventListener('click', () => {
-      document.getElementById('habitsGrid').classList.toggle('collapsed');
-    });
-
-    /* Metas */
-    document.getElementById('btnSaveGoals').addEventListener('click', () => {
-      state.goals.work = clamp(parseFloat(document.getElementById('goalWork').value) || 8, 1, 14);
-      state.goals.sleep = clamp(parseFloat(document.getElementById('goalSleep').value) || 8, 4, 12);
-      state.goals.free = clamp(parseFloat(document.getElementById('goalFree').value) || 8, 1, 14);
-      saveState();
-      renderToday();
-      renderHeaderAndEvolution();
-      showToast('🎯 Metas personalizadas guardadas!');
-    });
-
-    /* =========================================================
-       CRONÓMETRO COM PERSISTÊNCIA EM LOCALSTORAGE
-       ========================================================= */
-    let timer = loadTimer();
+    // CRONÓMETRO COM PERSISTÊNCIA
     let timerInterval = null;
 
-    function loadTimer() {
-      try {
-        const raw = localStorage.getItem(TIMER_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch {}
-      return { pillar: 'work', mode: 'free', running: false, elapsedSec: 0, lastStartTs: null };
-    }
-
-    function saveTimer() {
-      try { localStorage.setItem(TIMER_KEY, JSON.stringify(timer)); } catch {}
-    }
-
-    function currentElapsedSec() {
-      if (!timer.running || !timer.lastStartTs) return timer.elapsedSec;
-      return timer.elapsedSec + Math.floor((Date.now() - timer.lastStartTs) / 1000);
-    }
-
-    function fmtClock(sec) {
-      const s = Math.max(0, Math.floor(sec));
-      const hh = String(Math.floor(s / 3600)).padStart(2, '0');
-      const mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
-      const ss = String(s % 60).padStart(2, '0');
-      return `${hh}:${mm}:${ss}`;
+    function getCurrentElapsedMs() {
+      if (state.timer.running && state.timer.startedAt) {
+        return state.timer.elapsedMs + (Date.now() - state.timer.startedAt);
+      }
+      return state.timer.elapsedMs;
     }
 
     function renderTimer() {
-      const elapsed = currentElapsedSec();
-      const targetSec = timer.mode === 'free' ? 0 : parseInt(timer.mode, 10) * 60;
-      const shown = timer.mode === 'free' ? elapsed : Math.max(0, targetSec - elapsed);
+      const elapsedSec = Math.floor(getCurrentElapsedMs() / 1000);
+      const displaySec = state.timer.mode > 0
+        ? Math.max(0, state.timer.mode - elapsedSec)
+        : elapsedSec;
 
-      document.getElementById('timerDisplay').textContent = fmtClock(shown);
-      document.getElementById('btnTimerToggle').textContent = timer.running ? '⏸ Pausar' : '▶ Iniciar';
-      document.getElementById('timerStatus').textContent = timer.running
-        ? `A contar (${timer.mode === 'free' ? 'Modo livre' : `Foco ${timer.mode} min`})...`
-        : elapsed > 0 ? 'Em pausa' : 'Pronto para iniciar';
+      const hh = String(Math.floor(displaySec / 3600)).padStart(2, "0");
+      const mm = String(Math.floor((displaySec % 3600) / 60)).padStart(2, "0");
+      const ss = String(displaySec % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${hh}:${mm}:${ss}`;
 
-      document.querySelectorAll('#timerPillarSelector .sel-btn').forEach((b) => {
-        b.classList.toggle('active', b.dataset.p === timer.pillar);
+      document.getElementById("timerStartBtn").textContent = state.timer.running ? "Pausar" : "Iniciar";
+
+      document.querySelectorAll("#pillarSelect .chip").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.pillar === state.timer.pillar);
       });
-      document.querySelectorAll('#timerModePills .mode-pill').forEach((b) => {
-        b.classList.toggle('active', b.dataset.mode === timer.mode);
+      document.querySelectorAll("#modeSelect .chip").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.mode) === state.timer.mode);
       });
     }
 
-    function syncInterval() {
-      if (timerInterval) clearInterval(timerInterval);
-      if (timer.running) {
-        timerInterval = setInterval(renderTimer, 1000);
+    function startTimerLoop() {
+      clearInterval(timerInterval);
+      if (state.timer.running) {
+        timerInterval = setInterval(renderTimer, 500);
       }
     }
 
-    document.querySelectorAll('#timerPillarSelector .sel-btn').forEach((b) => {
-      b.addEventListener('click', () => {
-        timer.pillar = b.dataset.p;
-        saveTimer();
-        renderTimer();
-      });
-    });
-
-    document.querySelectorAll('#timerModePills .mode-pill').forEach((b) => {
-      b.addEventListener('click', () => {
-        timer.mode = b.dataset.mode;
-        timer.running = false;
-        timer.elapsedSec = 0;
-        timer.lastStartTs = null;
-        saveTimer();
-        syncInterval();
-        renderTimer();
-      });
-    });
-
-    document.getElementById('btnTimerToggle').addEventListener('click', () => {
-      if (timer.running) {
-        timer.elapsedSec = currentElapsedSec();
-        timer.running = false;
-        timer.lastStartTs = null;
-      } else {
-        timer.running = true;
-        timer.lastStartTs = Date.now();
-      }
-      saveTimer();
-      syncInterval();
-      renderTimer();
-    });
-
-    document.getElementById('btnTimerReset').addEventListener('click', () => {
-      timer.running = false;
-      timer.elapsedSec = 0;
-      timer.lastStartTs = null;
-      saveTimer();
-      syncInterval();
-      renderTimer();
-    });
-
-    document.getElementById('btnTimerCommit').addEventListener('click', () => {
-      const sec = currentElapsedSec();
-      if (sec < 60) {
-        showToast('Registe pelo menos 1 minuto para adicionar ao Hoje.');
-        return;
-      }
-      const addH = Math.round((sec / 3600) * 2) / 2 || 0.5;
-      if (timer.pillar === 'work') state.work = clamp(state.work + addH, 0, 16);
-      else if (timer.pillar === 'sleep') state.sleep = clamp(state.sleep + addH, 3, 12);
-      else if (timer.pillar === 'inv') state.inv = clamp(state.inv + addH, 0, 8);
-      else {
-        state.work = clamp(state.work - addH * 0.5, 0, 16);
-        showToast(`🌿 Tempo livre registado (+${fmtH(addH)})`);
-      }
-
-      timer.running = false;
-      timer.elapsedSec = 0;
-      timer.lastStartTs = null;
-      saveTimer();
-      syncInterval();
-      renderTimer();
-      renderToday();
-      addXP(15, `⏱️ +${fmtH(addH)} adicionadas`);
-    });
-
-    /* =========================================================
-       SEPARADOR PUBLICAR, BACKUP & PWA
-       ========================================================= */
-    document.getElementById('codeManifest').textContent = MANIFEST_JSON;
-    document.getElementById('codeSw').textContent = SW_CODE;
-    document.getElementById('btnCopyManifest').addEventListener('click', () => copyText(MANIFEST_JSON, 'manifest.json'));
-    document.getElementById('btnCopySw').addEventListener('click', () => copyText(SW_CODE, 'sw.js'));
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-    });
-
-    document.getElementById('btnInstallPwa').addEventListener('click', async () => {
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
-      } else {
-        document.getElementById('installHint').style.display = 'block';
-        showToast('Siga a dica abaixo para instalar no ecrã inicial.');
-      }
-    });
-
-    document.getElementById('btnExport').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `backup-888-${todayStr()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('💾 Backup exportado!');
-    });
-
-    document.getElementById('btnImport').addEventListener('click', () => {
-      document.getElementById('importFileInput').click();
-    });
-
-    document.getElementById('importFileInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          state = { ...defaultState(), ...parsed };
-          saveState();
-          applyTheme();
-          renderToday();
-          renderHabits();
-          renderHeaderAndEvolution();
-          showToast('✅ Backup importado com sucesso!');
-        } catch {
-          showToast('Ficheiro inválido.');
-        }
-      };
-      reader.readAsText(file);
-    });
-
-    document.getElementById('btnResetAll').addEventListener('click', () => {
-      state = defaultState();
-      saveState();
+    // EVENTOS
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
       applyTheme();
-      renderToday();
-      renderHabits();
-      renderHeaderAndEvolution();
-      showToast('Dados repostos de fábrica.');
+      saveState(false);
     });
 
-    /* Navegação Inferior */
-    document.querySelectorAll('.nav-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b === btn));
-        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${target}`));
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    });
-
-    /* Alternância de tema */
-    document.getElementById('themeToggle').addEventListener('click', () => {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      saveState();
-      applyTheme();
-    });
-
-    /* Inicialização */
-    applyTheme();
-    renderToday();
-    renderHabits();
-    renderHeaderAndEvolution();
-    renderTimer();
-    syncInterval();
-  </script>
-</body>
-</html>
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
