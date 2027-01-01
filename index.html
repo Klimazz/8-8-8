@@ -1987,8 +1987,9 @@ self.addEventListener('fetch', (e) => {
     renderToday();
     renderHabits();
     renderHeaderAndEvolution();
-    renderTimer();
-    syncInterval();
+    renderTimer();<script>
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/pwabuilder-sw.js'); }
+    syncInterval()</script>
   </script>
 </body>
 </html>
