@@ -13,7 +13,7 @@
     {
       "src": "https://github.com/Klimazz/8-8-8/raw/main/launchericon-192x192.png",
       "type": "image/svg+xml",
-      "isSquare": false,
+      "isSquare": false,"pourpose":"any",
       "isPng": false,
       "isWebp": false,
       "isJpg": false,
