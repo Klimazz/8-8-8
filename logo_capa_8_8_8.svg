@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Logo do aplicativo 8+8+8">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="workGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="sleepGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="freeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Fundo arredondado estilo ícone da Play Store -->
+  <rect width="512" height="512" rx="116" fill="url(#bgGrad)"/>
+
+  <!-- Anel de fundo suave -->
+  <circle cx="256" cy="256" r="168" fill="none" stroke="#1e293b" stroke-width="44"/>
+
+  <!-- 3 Arcos iguais de 8 horas (Trabalho, Sono, Tempo Livre) -->
+  <g transform="rotate(-90 256 256)" filter="url(#glow)">
+    <!-- 8h Trabalho (Azul Índigo) -->
+    <circle cx="256" cy="256" r="168" fill="none" stroke="url(#workGrad)" stroke-width="44"
+            stroke-linecap="round" stroke-dasharray="292 764" stroke-dashoffset="0"/>
+    <!-- 8h Sono (Violeta) -->
+    <circle cx="256" cy="256" r="168" fill="none" stroke="url(#sleepGrad)" stroke-width="44"
+            stroke-linecap="round" stroke-dasharray="292 764" stroke-dashoffset="-352"/>
+    <!-- 8h Tempo Livre (Verde Esmeralda) -->
+    <circle cx="256" cy="256" r="168" fill="none" stroke="url(#freeGrad)" stroke-width="44"
+            stroke-linecap="round" stroke-dasharray="292 764" stroke-dashoffset="-704"/>
+  </g>
+
+  <!-- Texto central -->
+  <text x="256" y="268" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        font-weight="900" font-size="82" letter-spacing="-2" fill="#ffffff">8+8+8</text>
+  <text x="256" y="314" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        font-weight="700" font-size="22" letter-spacing="5" fill="#94a3b8">EQUILÍBRIO</text>
+</svg>
